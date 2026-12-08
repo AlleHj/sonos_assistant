@@ -1,0 +1,18 @@
+{
+  "domain": "sonos_assistant",
+  "name": "Sonos Assistant",
+  "codeowners": [
+    "@AlleHj"
+  ],
+  "config_flow": true,
+  "dependencies": [
+  ],
+  "documentation": "https://github.com/AlleHj/sonos_assistant",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/AlleHj/sonos_assistant/issues",
+  "loggers": [
+    "custom_components.sonos_assistant"
+  ],
+  "requirements": [],
+  "version": "0.0.0"
+}
