@@ -11,10 +11,10 @@ Vi följer Home Assistants officiella struktur för utveckling. För instruktion
 
 ## 2. Skapa isolerad virtuell miljö (`.venv`) i repot
 
-Installera **aldrig** testberoenden för en custom integration i containerns `(ha-venv)`. Skapa alltid en lokal `.venv` i repots rotmapp (`/workspaces/sonos`):
+Installera **aldrig** testberoenden för en custom integration i containerns `(ha-venv)`. Skapa alltid en lokal `.venv` i repots rotmapp (`/workspaces/sonos_assistant`):
 
 ```bash
-cd /workspaces/sonos
+cd /workspaces/sonos_assistant
 uv venv .venv
 source .venv/bin/activate
 uv pip install pytest-homeassistant-custom-component ruff mypy
@@ -28,15 +28,15 @@ if [ -f requirements.txt ]; then uv pip install -r requirements.txt; fi
 
 ## 3. Länka integrationen (Symlink) & starta Home Assistant Core
 
-Klona **aldrig** ett helt custom integration-repo direkt in i `/workspaces/homeassistcore/config/custom_components/`. Repot ska ligga under `/workspaces/sonos` och symlänkas in i Core.
+Klona **aldrig** ett helt custom integration-repo direkt in i `/workspaces/homeassistcore/config/custom_components/`. Repot ska ligga under `/workspaces/sonos_assistant` och symlänkas in i Core.
 
-**Namn på denna komponent:** `sonos`
+**Namn på denna komponent:** `sonos_assistant`
 
 ### Skapa länk
 
 ```bash
 mkdir -p /workspaces/homeassistcore/config/custom_components
-ln -sfn /workspaces/sonos/custom_components/sonos /workspaces/homeassistcore/config/custom_components/sonos
+ln -sfn /workspaces/sonos_assistant/custom_components/sonos_assistant /workspaces/homeassistcore/config/custom_components/sonos_assistant
 ```
 
 ### Ta bort länk (Avlänka)
@@ -44,7 +44,7 @@ ln -sfn /workspaces/sonos/custom_components/sonos /workspaces/homeassistcore/con
 Om du behöver ta bort kopplingen, använd `unlink`. Använd **INTE** `rm` på själva mappen, då det riskerar att radera källkoden.
 
 ```bash
-unlink /workspaces/homeassistcore/config/custom_components/sonos
+unlink /workspaces/homeassistcore/config/custom_components/sonos_assistant
 ```
 
 ### Starta Home Assistant Core manuellt

@@ -30,7 +30,7 @@ Thumbs.db
 # Logs & Home Assistant
 *.log
 .storage/
-!custom_components/sonos/
+!custom_components/sonos_assistant/
 
 # Lokala arbetsdokument som skickas ej till GitHub
 docs/

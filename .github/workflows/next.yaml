@@ -7,7 +7,7 @@ on:
     - cron: '0 1 * * *'   # Körs 01:00 UTC varje natt
 
 env:
-  COMPONENT: sonos
+  COMPONENT: sonos_assistant
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 jobs:

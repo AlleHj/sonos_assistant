@@ -22,7 +22,7 @@ Använd denna skill när användaren eller en agent frågar om **hur centralstyr
 - `repos.json` – JSON-array med `"<owner>/<repo>"` för alla anslutna repon.
 - `common_files/` – Filer (inklusive dolda filer/mappar som `.agents/` och `.gitignore`) som kopieras rakt till roten av varje målrepo.
 - `templates/.github/` – `CODEOWNERS` (`* @AlleHj`) och `workflows/*.yaml` som synkas till målreponas `.github/`.
-- `repo_template/` – Startmall som bara används en gång när ett nytt repo skapas via `create_repo.yml` (`README.md`, `hacs.json`, `custom_components/sonos/...`, `tests/`).
+- `repo_template/` – Startmall som bara används en gång när ett nytt repo skapas via `create_repo.yml` (`README.md`, `hacs.json`, `custom_components/sonos_assistant/...`, `tests/`).
 - `setup_meta.sh`, `setup_permissions.sh`, `setup_rulesets.sh` – API-skript som körs av `distribute.yaml` via `gh`. (`setup_repo_settings.sh` är en fristående motsvarighet som kör alla tre stegen manuellt.)
 - `generate_dashboard.py` – Uppdaterar statustabellen i profil-repot `AlleHj/AlleHj` (`README.md`).
 
@@ -55,7 +55,7 @@ Använd denna skill när användaren eller en agent frågar om **hur centralstyr
          3. `"Test Current (Stable) (3.14)"`
   6. **Steg 4 – Synka filer & pusha:**
      - Klonar målrepot till `target_repo/`.
-     - **Del 1 (`common_files/`):** Kopierar `cp -a ha-workflows/common_files/. target_repo/` (inkl. dolda filer som `.agents/` och `.gitignore`). För varje fil i `common_files/` ersätts `sonos` med `COMPONENT_NAME` (`REPO_NAME` med `-` -> `_`).
+     - **Del 1 (`common_files/`):** Kopierar `cp -a ha-workflows/common_files/. target_repo/` (inkl. dolda filer som `.agents/` och `.gitignore`). För varje fil i `common_files/` ersätts `sonos_assistant` med `COMPONENT_NAME` (`REPO_NAME` med `-` -> `_`).
      - **Del 2 (`templates/.github/`):** Kör `rsync -a --delete ha-workflows/templates/.github/workflows/ target_repo/.github/workflows/` (tar alltså även bort gamla workflows som inte längre finns i `templates/`) och kopierar `CODEOWNERS`. Ersätter `COMPONENT: custom_component` med `COMPONENT: $COMPONENT_NAME` i alla `*.yaml`/`*.yml`.
      - **Del 3 (Commit & Push):** Kör `git add -A` och om det finns ändringar: `git commit -m "chore: sync common files & workflows [skip ci]"` och `git push origin HEAD`. (`[skip ci]` gör att CI/auto-bump inte triggas i onödan.)
 
@@ -70,7 +70,7 @@ Använd denna skill när användaren eller en agent frågar om **hur centralstyr
 - **Flöde:**
   1. `gh repo create "$REPO_SLUG" --public --clone` (skapar publikt repo och klonar det).
   2. Kopierar `../repo_template/.` in i det nya repot.
-  3. Ersätter `sonos` -> `$COMPONENT_ID` och `[integration_name]` -> `$INTEGRATION_NAME_INPUT` i både filinnehåll och fil-/mappnamn (utom `.git/`).
+  3. Ersätter `sonos_assistant` -> `$COMPONENT_ID` och `[integration_name]` -> `$INTEGRATION_NAME_INPUT` i både filinnehåll och fil-/mappnamn (utom `.git/`).
   4. Committar `"Initial commit from template"` och pushar till `main`.
   5. Lägger till `"<owner>/$REPO_SLUG"` i `repos.json` (unikt och sorterat med `jq`) och pushar till `ha-workflows`.
   6. Klonar `AlleHj/AlleHj`, kör `python generate_dashboard.py profile_repo_temp/README.md` (som bygger en Markdown-tabell med `CI/CD (Current)`- och `Test Next (Dev)`-badges mellan `<!-- START_TABLE -->` och `<!-- END_TABLE -->` sorterad alfabetiskt från `repos.json`), och pushar med `[skip ci]`.
