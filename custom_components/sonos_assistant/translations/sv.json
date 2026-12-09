@@ -1,0 +1,454 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Grundläggande ljud- och AI-konfiguration",
+        "description": "Ange dina viktigaste högtalare, TTS-motorer, valfri extern Stör ej-brytare och valfri Google Gemini API-nyckel. Alla 5 radiokanaler och alla 16 AI-karaktärer läggs in förvalda automatiskt.",
+        "data": {
+          "default_speaker": "Standardhögtalare",
+          "soundbar_control_entity": "Soundbar kontrollentitet",
+          "soundbar_cast_entity": "Soundbar Cast-entitet",
+          "music_library_base_path": "Bassökväg till musikbibliotek (CIFS eller media-source)",
+          "default_tts_entity": "TTS för vanliga meddelanden",
+          "cloud_tts_entity": "TTS för AI-karaktärer (Google Cloud)",
+          "mute_switch_entity": "Extern Stör ej-brytare",
+          "gemini_api_key": "Google Gemini API-nyckel",
+          "gemini_model": "Google Gemini-modell",
+          "configure_advanced": "Öppna fördjupade inställningar (kanaler, AI-karaktärer, kontext & regissörsprompt) i nästa steg"
+        }
+      },
+      "setup_menu": {
+        "title": "Fördjupade inställningssidor",
+        "description": "Klicka in på de sidor du vill anpassa innan installationen sparas, eller slutför direkt.",
+        "menu_options": {
+          "setup_ai_context": "Regissörsprompt och Kontext-entiteter för AI",
+          "setup_radio_list": "Radiokanaler (alla 5 förvalda i lista)",
+          "setup_persona_list": "AI-karaktärer (alla 16 förvalda i lista)",
+          "setup_playback": "Försignal, Nattläge och Smarta tidsgränser",
+          "setup_finish": "Slutför och spara installationen"
+        }
+      },
+      "setup_ai_context": {
+        "title": "Regissörsprompt och Kontext-entiteter",
+        "description": "Anpassa den övergripande regissörsprompten och lägg till valfritt antal Home Assistant-entiteter med egna beskrivningar som AI:n får använda som parametrar.",
+        "data": {
+          "director_prompt": "Regissörsprompt",
+          "reset_director_prompt": "Återställ regissörsprompt till standard",
+          "context_entities": "Kontext-entiteter för AI"
+        }
+      },
+      "setup_radio_list": {
+        "title": "Radiokanallista",
+        "description": "Alla 5 förinlagda radiokanaler ligger invalda nedan. Ta bort valfri kanal, klicka för att ändra eller lägg till nya kanaler.",
+        "data": {
+          "radio_channels": "Radiokanaler",
+          "reset_defaults": "Återställ alla 5 förinlagda standardkanaler"
+        }
+      },
+      "setup_persona_list": {
+        "title": "AI-karaktärer",
+        "description": "Alla 16 förinlagda AI-karaktärer ligger invalda nedan. Skapa helt egna karaktärer, redigera röst och instruktion, eller ta bort valfria ur listan.",
+        "data": {
+          "personas": "AI-karaktärer",
+          "reset_defaults": "Återställ alla 16 förinlagda standardkaraktärer"
+        }
+      },
+      "setup_playback": {
+        "title": "Försignal, Nattläge och Smarta tidsgränser",
+        "description": "Uppspelningstimeouten räknas ut dynamiskt efter meddelandets textlängd och karaktärens talhastighet upp till det övre taket nedan.",
+        "data": {
+          "chime_enabled": "Aktivera försignal före TTS som standard",
+          "chime_media_id": "Media-ID för försignal",
+          "chime_media_type": "Medietyp för försignal",
+          "night_mode_enabled": "Aktivera tidsstyrd kvälls- och nattvolym",
+          "night_mode_start": "Starttid för nattläge",
+          "night_mode_end": "Sluttid för nattläge",
+          "night_mode_volume": "Maximal volym i nattläge",
+          "gemini_timeout": "Gemini API-timeout (faller tillbaka till originaltext)",
+          "start_timeout": "Start-timeout för högtalare/Cast",
+          "playback_timeout": "Övre säkerhetsgräns för dynamisk uppspelningstimeout",
+          "cache_ai_tts": "Cacha AI-omskrivna TTS-filer på disk"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Kanalnamn får inte vara tomt.",
+      "invalid_media_id": "Media-ID får inte vara tomt.",
+      "duplicate_item": "En post med detta ID eller namn finns redan.",
+      "cannot_remove_last": "Minst en post måste finnas kvar.",
+      "invalid_persona_id": "Karaktärs-ID är ogiltigt eller reserverat.",
+      "invalid_instruction": "Rollinstruktionen får inte vara tom.",
+      "invalid_context_item": "Varje rad måste innehålla både en beskrivning och en giltig entitet."
+    },
+    "abort": {
+      "already_configured": "Denna integration är redan konfigurerad."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Assistentinställningar",
+        "description": "Välj vilken inställningssida du vill öppna.",
+        "menu_options": {
+          "general": "Högtalare, mediesökväg, TTS och Stör ej-brytare",
+          "ai_context": "Gemini AI, Regissörsprompt och Kontext-entiteter",
+          "radio_list": "Radiokanaler (lägg till, ändra eller ta bort i lista)",
+          "persona_list": "AI-karaktärer (skapa egna, redigera eller ta bort i lista)",
+          "playback": "Försignal, Nattläge och Smarta tidsgränser"
+        }
+      },
+      "general": {
+        "title": "Högtalare, mediesökväg och TTS",
+        "data": {
+          "default_speaker": "Standardhögtalare",
+          "soundbar_control_entity": "Soundbar kontrollentitet",
+          "soundbar_cast_entity": "Soundbar Cast-entitet",
+          "music_library_base_path": "Bassökväg till musikbibliotek (CIFS eller media-source)",
+          "default_tts_entity": "TTS för vanliga meddelanden",
+          "cloud_tts_entity": "TTS för AI-karaktärer (Google Cloud)",
+          "mute_switch_entity": "Extern Stör ej-brytare"
+        }
+      },
+      "ai_context": {
+        "title": "Gemini AI, Regissörsprompt och Kontext-entiteter",
+        "description": "Redigera regissörsprompten och lägg till hur många Home Assistant-entiteter som helst med egna beskrivningar som AI:n får använda i sina utrop.",
+        "data": {
+          "gemini_api_key": "Google Gemini API-nyckel",
+          "gemini_model": "Google Gemini-modell",
+          "director_prompt": "Regissörsprompt",
+          "reset_director_prompt": "Återställ regissörsprompt till standard",
+          "context_entities": "Kontext-entiteter för AI"
+        }
+      },
+      "radio_list": {
+        "title": "Radiokanallista",
+        "description": "Alla aktiva radiokanaler visas nedan. Ta bort valfri kanal, klicka för att redigera eller lägg till fler kanaler.",
+        "data": {
+          "radio_channels": "Radiokanaler",
+          "reset_defaults": "Återställ alla 5 förinlagda standardkanaler"
+        }
+      },
+      "persona_list": {
+        "title": "AI-karaktärer",
+        "description": "Alla aktiva AI-karaktärer visas nedan. Skapa egna karaktärer, klicka för att redigera befintliga eller ta bort valfria ur listan.",
+        "data": {
+          "personas": "AI-karaktärer",
+          "reset_defaults": "Återställ alla 16 förinlagda standardkaraktärer"
+        }
+      },
+      "playback": {
+        "title": "Försignal, Nattläge och Smarta tidsgränser",
+        "description": "Uppspelningstimeouten räknas ut dynamiskt efter meddelandets textlängd och karaktärens talhastighet upp till det övre taket nedan.",
+        "data": {
+          "chime_enabled": "Aktivera försignal före TTS som standard",
+          "chime_media_id": "Media-ID för försignal",
+          "chime_media_type": "Medietyp för försignal",
+          "night_mode_enabled": "Aktivera tidsstyrd kvälls- och nattvolym",
+          "night_mode_start": "Starttid för nattläge",
+          "night_mode_end": "Sluttid för nattläge",
+          "night_mode_volume": "Maximal volym i nattläge",
+          "gemini_timeout": "Gemini API-timeout (faller tillbaka till originaltext)",
+          "start_timeout": "Start-timeout för högtalare/Cast",
+          "playback_timeout": "Övre säkerhetsgräns för dynamisk uppspelningstimeout",
+          "cache_ai_tts": "Cacha AI-omskrivna TTS-filer på disk"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Kanalnamn får inte vara tomt.",
+      "invalid_media_id": "Media-ID får inte vara tomt.",
+      "duplicate_item": "En post med detta ID eller namn finns redan.",
+      "cannot_remove_last": "Minst en post måste finnas kvar.",
+      "invalid_persona_id": "Karaktärs-ID är ogiltigt eller reserverat.",
+      "invalid_instruction": "Rollinstruktionen får inte vara tom.",
+      "invalid_context_item": "Varje rad måste innehålla både en beskrivning och en giltig entitet."
+    }
+  },
+  "selector": {
+    "radio_channels": {
+      "fields": {
+        "name": {
+          "name": "Kanalnamn",
+          "description": "Visningsnamn på radiokanalen"
+        },
+        "media_content_type": {
+          "name": "Medietyp",
+          "description": "Medietyp för strömmen, vanligtvis music"
+        },
+        "media_content_id": {
+          "name": "Ström- eller media-ID",
+          "description": "Strömadress eller media-source-ID för radiokanalen"
+        }
+      }
+    },
+    "personas": {
+      "fields": {
+        "id": {
+          "name": "Karaktärs-ID",
+          "description": "Unikt ID på karaktären, till exempel mario eller pirat"
+        },
+        "voice": {
+          "name": "TTS-röstnamn",
+          "description": "Google Cloud TTS-röst, till exempel sv-SE-Wavenet-D"
+        },
+        "gender": {
+          "name": "Röstkön",
+          "description": "Könsparameter för rösten"
+        },
+        "pitch": {
+          "name": "Tonhöjd (pitch)",
+          "description": "Tonhöjdsjustering mellan -20.0 och 20.0"
+        },
+        "speed": {
+          "name": "Talhastighet (speed)",
+          "description": "Talhastighet mellan 0.25 och 4.0"
+        },
+        "instruction": {
+          "name": "Rollinstruktion till AI",
+          "description": "Beskrivning av hur karaktären pratar, beter sig och använder kontextdatan"
+        }
+      }
+    },
+    "context_entities": {
+      "fields": {
+        "description": {
+          "name": "Beskrivning för AI:n",
+          "description": "Förklara vad värdet betyder, till exempel Utetemperatur, Elpris eller Ytterdörr"
+        },
+        "entity_id": {
+          "name": "Entitet",
+          "description": "Valfri Home Assistant-entitet vars aktuella tillstånd skickas med till AI:n"
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "mute": {
+        "name": "Tyst läge"
+      },
+      "ai_rewrite": {
+        "name": "AI-omskrivning aktiv"
+      }
+    },
+    "select": {
+      "persona": {
+        "name": "AI-personlighet"
+      },
+      "radio_channel": {
+        "name": "Radiokanal"
+      }
+    },
+    "button": {
+      "play_random_radio": {
+        "name": "Spela slumpmässig radio"
+      }
+    },
+    "number": {
+      "default_volume": {
+        "name": "Standardvolym"
+      }
+    },
+    "sensor": {
+      "last_message": {
+        "name": "Senaste meddelande"
+      }
+    }
+  },
+  "services": {
+    "play_random_radio": {
+      "name": "Spela slumpmässig radio",
+      "description": "Spelar upp en slumpmässig konfigurerad radiokanal utan att upprepa föregående kanal två gånger i rad.",
+      "fields": {
+        "sonos_entity_id": {
+          "name": "Högtalarentitet",
+          "description": "Målhögtalare (entitets-ID eller lista av entitets-ID)."
+        },
+        "volume_level": {
+          "name": "Volymnivå",
+          "description": "Önskad volym mellan 0.0 och 1.0."
+        },
+        "ignore_mute_switch": {
+          "name": "Ignorera tystbrytare",
+          "description": "Spela även om tyst läge eller extern avstängningsbrytare är på."
+        },
+        "channel_name": {
+          "name": "Kanalnamn",
+          "description": "Valfritt specifikt kanalnamn att spela upp."
+        }
+      }
+    },
+    "play_music_file": {
+      "name": "Spela musikfil",
+      "description": "Spelar upp en specifik ljudfil från konfigurerad CIFS- eller media-source-sökväg.",
+      "fields": {
+        "sonos_entity_id": {
+          "name": "Högtalarentitet",
+          "description": "Målhögtalare (entitets-ID eller lista av entitets-ID)."
+        },
+        "volume_level": {
+          "name": "Volymnivå",
+          "description": "Önskad volym mellan 0.0 och 1.0."
+        },
+        "filename": {
+          "name": "Filnamn",
+          "description": "Filnamn relativt musikbiblioteket eller en fullständig media-URI."
+        },
+        "ignore_mute_switch": {
+          "name": "Ignorera tystbrytare",
+          "description": "Spela även om tyst läge eller extern avstängningsbrytare är på."
+        }
+      }
+    },
+    "speak_message": {
+      "name": "Läs upp meddelande",
+      "description": "Köar och läser upp ett TTS-meddelande på en eller flera högtalare med valfri återställning.",
+      "fields": {
+        "sonos_entity_id": {
+          "name": "Högtalarentitet",
+          "description": "Målhögtalare (entitets-ID eller lista av entitets-ID)."
+        },
+        "volume_level": {
+          "name": "Volymnivå",
+          "description": "Önskad volym mellan 0.0 och 1.0."
+        },
+        "text_message": {
+          "name": "Textmeddelande",
+          "description": "Texten som ska läsas upp."
+        },
+        "ignore_mute_switch": {
+          "name": "Ignorera tystbrytare",
+          "description": "Läs upp även om tyst läge eller extern avstängningsbrytare är på."
+        },
+        "restore_state": {
+          "name": "Återställ tillstånd",
+          "description": "Ta snapshot och återställ tidigare uppspelning och grupp efter utropet."
+        },
+        "persona": {
+          "name": "AI-personlighet",
+          "description": "Valfritt personlighets-ID för röstparametrar."
+        },
+        "chime": {
+          "name": "Spela försignal",
+          "description": "Åsidosätt om en försignal ska spelas före meddelandet."
+        },
+        "tts_entity_id": {
+          "name": "TTS-entitet",
+          "description": "Valfri TTS-entitet för detta enskilda utrop."
+        }
+      }
+    },
+    "ai_announcement": {
+      "name": "AI-utrop",
+      "description": "Ropa ut en händelse med karaktärsröst och valfri Google Gemini-omskrivning med aktuell sensorkontext.",
+      "fields": {
+        "sonos_entity_id": {
+          "name": "Högtalarentitet",
+          "description": "Valfri målhögtalare eller lista av högtalare för multi-room."
+        },
+        "volume_level": {
+          "name": "Volymnivå",
+          "description": "Önskad volym mellan 0.0 och 1.0."
+        },
+        "event_message": {
+          "name": "Händelsemeddelande",
+          "description": "Händelsen eller budskapet som ska förmedlas."
+        },
+        "override_ai": {
+          "name": "Hoppa över AI-omskrivning",
+          "description": "Om sant läses originaltexten upp direkt med karaktärens röst utan anrop till Gemini."
+        },
+        "persona": {
+          "name": "AI-personlighet",
+          "description": "Valfritt specifikt personlighets-ID eller Slumpmässig."
+        },
+        "restore_state": {
+          "name": "Återställ tillstånd",
+          "description": "Återställ tidigare uppspelning och volym efter utropet."
+        },
+        "ignore_mute_switch": {
+          "name": "Ignorera tystbrytare",
+          "description": "Ropa ut även om tyst läge eller extern avstängningsbrytare är på."
+        },
+        "chime": {
+          "name": "Spela försignal",
+          "description": "Åsidosätt om en försignal ska spelas före utropet."
+        }
+      }
+    },
+    "speak_message_soundbar": {
+      "name": "Läs upp meddelande på soundbar",
+      "description": "Köar och läser upp ett meddelande via Soundbar kontroll- och Cast-paret eller valda högtalare med MP3 Cloud TTS.",
+      "fields": {
+        "sonos_entity_id": {
+          "name": "Högtalarentitet",
+          "description": "Valfri högtalaråsidosättning eller multi-room-lista istället för soundbaren."
+        },
+        "volume_level": {
+          "name": "Volymnivå",
+          "description": "Önskad volym mellan 0.0 och 1.0."
+        },
+        "text_message": {
+          "name": "Textmeddelande",
+          "description": "Texten som ska läsas upp."
+        },
+        "voice": {
+          "name": "Röst",
+          "description": "Röstidentifierare för Cloud TTS."
+        },
+        "gender": {
+          "name": "Kön",
+          "description": "Röstens könsparameter."
+        },
+        "pitch": {
+          "name": "Tonhöjd",
+          "description": "Justering av röstens tonhöjd."
+        },
+        "speed": {
+          "name": "Hastighet",
+          "description": "Röstens talhastighet."
+        },
+        "persona_id": {
+          "name": "Personlighetsetikett",
+          "description": "Personlighets-ID som loggas i sensorattributen."
+        },
+        "persona": {
+          "name": "AI-personlighet",
+          "description": "Valfritt personlighets-ID vars röstparametrar ska hämtas."
+        },
+        "restore_state": {
+          "name": "Återställ tillstånd",
+          "description": "Återställ tidigare volym och stäng av Cast-session efter uppspelning."
+        },
+        "ignore_mute_switch": {
+          "name": "Ignorera tystbrytare",
+          "description": "Läs upp även om tyst läge eller extern avstängningsbrytare är på."
+        },
+        "chime": {
+          "name": "Spela försignal",
+          "description": "Åsidosätt om en försignal ska spelas före meddelandet."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_speaker_configured": {
+      "message": "Ingen målhögtalare angavs och ingen standardhögtalare är konfigurerad."
+    },
+    "no_radio_channels": {
+      "message": "Inga radiokanaler är konfigurerade."
+    },
+    "channel_not_found": {
+      "message": "Radiokanalen {channel} hittades inte."
+    },
+    "invalid_filename": {
+      "message": "Ett giltigt filnamn för musikfilen måste anges."
+    },
+    "invalid_message": {
+      "message": "Ett icke-tomt meddelande måste anges."
+    },
+    "persona_not_found": {
+      "message": "AI-personligheten {persona} hittades inte."
+    }
+  }
+}

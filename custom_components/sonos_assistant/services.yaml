@@ -1,0 +1,215 @@
+play_random_radio:
+  target:
+    entity:
+      domain: media_player
+  fields:
+    sonos_entity_id:
+      example: "media_player.kok"
+      selector:
+        entity:
+          domain: media_player
+          multiple: true
+    volume_level:
+      example: 0.3
+      selector:
+        number:
+          min: 0.0
+          max: 1.0
+          step: 0.01
+    ignore_mute_switch:
+      default: false
+      selector:
+        boolean:
+    channel_name:
+      example: "P4 Kronoberg"
+      selector:
+        text:
+
+play_music_file:
+  target:
+    entity:
+      domain: media_player
+  fields:
+    sonos_entity_id:
+      example: "media_player.kok"
+      selector:
+        entity:
+          domain: media_player
+          multiple: true
+    volume_level:
+      example: 0.3
+      selector:
+        number:
+          min: 0.0
+          max: 1.0
+          step: 0.01
+    filename:
+      required: true
+      example: "alarm.mp3"
+      selector:
+        text:
+    ignore_mute_switch:
+      default: false
+      selector:
+        boolean:
+
+speak_message:
+  target:
+    entity:
+      domain: media_player
+  fields:
+    sonos_entity_id:
+      example: "media_player.kok"
+      selector:
+        entity:
+          domain: media_player
+          multiple: true
+    volume_level:
+      example: 0.3
+      selector:
+        number:
+          min: 0.0
+          max: 1.0
+          step: 0.01
+    text_message:
+      required: true
+      example: "Diskmaskinen är klar."
+      selector:
+        text:
+          multiline: true
+    ignore_mute_switch:
+      default: false
+      selector:
+        boolean:
+    restore_state:
+      default: true
+      selector:
+        boolean:
+    persona:
+      example: "mario"
+      selector:
+        text:
+    chime:
+      selector:
+        boolean:
+    tts_entity_id:
+      example: "tts.google_translate_sv_se"
+      selector:
+        entity:
+          domain: tts
+
+ai_announcement:
+  target:
+    entity:
+      domain: media_player
+  fields:
+    sonos_entity_id:
+      example: "media_player.vardagsrum"
+      selector:
+        entity:
+          domain: media_player
+          multiple: true
+    volume_level:
+      example: 0.3
+      selector:
+        number:
+          min: 0.0
+          max: 1.0
+          step: 0.01
+    event_message:
+      required: true
+      example: "Tvättmaskinen är färdig."
+      selector:
+        text:
+          multiline: true
+    override_ai:
+      selector:
+        boolean:
+    persona:
+      example: "random"
+      selector:
+        text:
+    restore_state:
+      default: true
+      selector:
+        boolean:
+    ignore_mute_switch:
+      default: false
+      selector:
+        boolean:
+    chime:
+      selector:
+        boolean:
+
+speak_message_soundbar:
+  target:
+    entity:
+      domain: media_player
+  fields:
+    sonos_entity_id:
+      example: "media_player.q_series_soundbar_google_cast"
+      selector:
+        entity:
+          domain: media_player
+          multiple: true
+    volume_level:
+      example: 0.3
+      selector:
+        number:
+          min: 0.0
+          max: 1.0
+          step: 0.01
+    text_message:
+      required: true
+      example: "Välkommen hem!"
+      selector:
+        text:
+          multiline: true
+    voice:
+      default: "sv-SE-Wavenet-A"
+      example: "sv-SE-Wavenet-A"
+      selector:
+        text:
+    gender:
+      default: "female"
+      example: "female"
+      selector:
+        select:
+          options:
+            - "female"
+            - "male"
+            - "neutral"
+    pitch:
+      default: 0.0
+      selector:
+        number:
+          min: -20.0
+          max: 20.0
+          step: 0.5
+    speed:
+      default: 1.0
+      selector:
+        number:
+          min: 0.25
+          max: 4.0
+          step: 0.05
+    persona_id:
+      default: "okänd"
+      example: "mario"
+      selector:
+        text:
+    persona:
+      example: "mario"
+      selector:
+        text:
+    restore_state:
+      default: true
+      selector:
+        boolean:
+    ignore_mute_switch:
+      default: false
+      selector:
+        boolean:
+    chime:
+      selector:
+        boolean:

@@ -1,0 +1,454 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Basic audio and AI setup",
+        "description": "Configure your main speakers, TTS engines, optional external Do Not Disturb switch, and optional Google Gemini API key. All 5 radio channels and 16 AI personalities are pre-selected automatically.",
+        "data": {
+          "default_speaker": "Default speaker",
+          "soundbar_control_entity": "Soundbar control entity",
+          "soundbar_cast_entity": "Soundbar Cast entity",
+          "music_library_base_path": "Music library base path (CIFS or media-source)",
+          "default_tts_entity": "TTS for standard messages",
+          "cloud_tts_entity": "TTS for AI personalities (Google Cloud)",
+          "mute_switch_entity": "External Do Not Disturb switch",
+          "gemini_api_key": "Google Gemini API key",
+          "gemini_model": "Google Gemini model",
+          "configure_advanced": "Open extended settings (channels, AI personalities, context and director prompt) in next step"
+        }
+      },
+      "setup_menu": {
+        "title": "Extended setup pages",
+        "description": "Choose any category below to customize before saving, or finish setup directly.",
+        "menu_options": {
+          "setup_ai_context": "Director prompt and AI context entities",
+          "setup_radio_list": "Radio channels (all 5 pre-selected)",
+          "setup_persona_list": "AI personalities (all 16 pre-selected)",
+          "setup_playback": "Chime, night mode and smart timeouts",
+          "setup_finish": "Finish and save installation"
+        }
+      },
+      "setup_ai_context": {
+        "title": "Director prompt and AI context entities",
+        "description": "Customize the director prompt and add as many Home Assistant entities with descriptions as you want for the AI to use as context.",
+        "data": {
+          "director_prompt": "Director prompt",
+          "reset_director_prompt": "Reset director prompt to default",
+          "context_entities": "Context entities for AI"
+        }
+      },
+      "setup_radio_list": {
+        "title": "Radio channel list",
+        "description": "All 5 built-in radio channels are pre-selected below. Remove any channel, click to edit, or add new channels.",
+        "data": {
+          "radio_channels": "Radio channels",
+          "reset_defaults": "Restore the 5 default radio channels"
+        }
+      },
+      "setup_persona_list": {
+        "title": "AI personalities list",
+        "description": "All 16 built-in AI personalities are pre-selected below. Create your own, edit voices or instructions, or remove any personality.",
+        "data": {
+          "personas": "AI personalities",
+          "reset_defaults": "Restore all 16 default AI personalities"
+        }
+      },
+      "setup_playback": {
+        "title": "Chime, night mode and smart timeouts",
+        "description": "Playback timeouts automatically scale based on spoken text length and speaking speed up to the maximum cap below.",
+        "data": {
+          "chime_enabled": "Enable chime before TTS by default",
+          "chime_media_id": "Chime media content ID",
+          "chime_media_type": "Chime media content type",
+          "night_mode_enabled": "Enable scheduled night volume",
+          "night_mode_start": "Night mode start time",
+          "night_mode_end": "Night mode end time",
+          "night_mode_volume": "Maximum night mode volume",
+          "gemini_timeout": "Gemini API timeout (fallback to original text)",
+          "start_timeout": "Speaker startup timeout",
+          "playback_timeout": "Maximum dynamic playback timeout cap",
+          "cache_ai_tts": "Cache AI-rewritten TTS audio files on disk"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Channel name cannot be empty.",
+      "invalid_media_id": "Media content ID cannot be empty.",
+      "duplicate_item": "An item with this identifier already exists.",
+      "cannot_remove_last": "At least one item must remain configured.",
+      "invalid_persona_id": "Personality ID is invalid or reserved.",
+      "invalid_instruction": "Role instruction cannot be empty.",
+      "invalid_context_item": "Each context row must have both a description and a valid entity."
+    },
+    "abort": {
+      "already_configured": "This integration is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Assistant settings",
+        "description": "Select which settings page you want to open.",
+        "menu_options": {
+          "general": "Speakers, media path, TTS and Do Not Disturb switch",
+          "ai_context": "Gemini AI, director prompt and context entities",
+          "radio_list": "Radio channels (add, edit or remove in list)",
+          "persona_list": "AI personalities (create, edit or remove in list)",
+          "playback": "Chime, night mode and smart timeouts"
+        }
+      },
+      "general": {
+        "title": "Speakers, media path and TTS",
+        "data": {
+          "default_speaker": "Default speaker",
+          "soundbar_control_entity": "Soundbar control entity",
+          "soundbar_cast_entity": "Soundbar Cast entity",
+          "music_library_base_path": "Music library base path (CIFS or media-source)",
+          "default_tts_entity": "TTS for standard messages",
+          "cloud_tts_entity": "TTS for AI personalities (Google Cloud)",
+          "mute_switch_entity": "External Do Not Disturb switch"
+        }
+      },
+      "ai_context": {
+        "title": "Gemini AI, director prompt and context entities",
+        "description": "Edit the director prompt and add any number of Home Assistant entities with descriptions for the AI to use as live parameters.",
+        "data": {
+          "gemini_api_key": "Google Gemini API key",
+          "gemini_model": "Google Gemini model",
+          "director_prompt": "Director prompt",
+          "reset_director_prompt": "Reset director prompt to default",
+          "context_entities": "Context entities for AI"
+        }
+      },
+      "radio_list": {
+        "title": "Radio channel list",
+        "description": "All active radio channels are listed below. Remove any channel, click to edit, or add more channels.",
+        "data": {
+          "radio_channels": "Radio channels",
+          "reset_defaults": "Restore the 5 default radio channels"
+        }
+      },
+      "persona_list": {
+        "title": "AI personalities list",
+        "description": "All active AI personalities are listed below. Create new personalities, edit existing ones, or remove any personality from the list.",
+        "data": {
+          "personas": "AI personalities",
+          "reset_defaults": "Restore all 16 default AI personalities"
+        }
+      },
+      "playback": {
+        "title": "Chime, night mode and smart timeouts",
+        "description": "Playback timeouts automatically scale based on spoken text length and speaking speed up to the maximum cap below.",
+        "data": {
+          "chime_enabled": "Enable chime before TTS by default",
+          "chime_media_id": "Chime media content ID",
+          "chime_media_type": "Chime media content type",
+          "night_mode_enabled": "Enable scheduled night volume",
+          "night_mode_start": "Night mode start time",
+          "night_mode_end": "Night mode end time",
+          "night_mode_volume": "Maximum night mode volume",
+          "gemini_timeout": "Gemini API timeout (fallback to original text)",
+          "start_timeout": "Speaker startup timeout",
+          "playback_timeout": "Maximum dynamic playback timeout cap",
+          "cache_ai_tts": "Cache AI-rewritten TTS audio files on disk"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Channel name cannot be empty.",
+      "invalid_media_id": "Media content ID cannot be empty.",
+      "duplicate_item": "An item with this identifier already exists.",
+      "cannot_remove_last": "At least one item must remain configured.",
+      "invalid_persona_id": "Personality ID is invalid or reserved.",
+      "invalid_instruction": "Role instruction cannot be empty.",
+      "invalid_context_item": "Each context row must have both a description and a valid entity."
+    }
+  },
+  "selector": {
+    "radio_channels": {
+      "fields": {
+        "name": {
+          "name": "Channel name",
+          "description": "Display name of the radio channel"
+        },
+        "media_content_type": {
+          "name": "Media content type",
+          "description": "Content type for the stream, typically music"
+        },
+        "media_content_id": {
+          "name": "Stream or media content ID",
+          "description": "Stream URI or media-source identifier for the radio channel"
+        }
+      }
+    },
+    "personas": {
+      "fields": {
+        "id": {
+          "name": "Personality ID",
+          "description": "Unique identifier, for example mario or pirat"
+        },
+        "voice": {
+          "name": "TTS voice name",
+          "description": "Google Cloud TTS voice, for example sv-SE-Wavenet-D"
+        },
+        "gender": {
+          "name": "Voice gender",
+          "description": "Voice gender parameter"
+        },
+        "pitch": {
+          "name": "Voice pitch",
+          "description": "Pitch adjustment between -20.0 and 20.0"
+        },
+        "speed": {
+          "name": "Speaking speed",
+          "description": "Speaking rate between 0.25 and 4.0"
+        },
+        "instruction": {
+          "name": "Role instruction prompt",
+          "description": "Instructions telling the AI how this personality speaks and behaves"
+        }
+      }
+    },
+    "context_entities": {
+      "fields": {
+        "description": {
+          "name": "Description for AI",
+          "description": "Explain what this entity represents, for example Outdoor temperature or Electricity price"
+        },
+        "entity_id": {
+          "name": "Entity",
+          "description": "Home Assistant entity whose live state will be sent to the AI"
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "mute": {
+        "name": "Mute mode"
+      },
+      "ai_rewrite": {
+        "name": "AI rewrite active"
+      }
+    },
+    "select": {
+      "persona": {
+        "name": "AI personality"
+      },
+      "radio_channel": {
+        "name": "Radio channel"
+      }
+    },
+    "button": {
+      "play_random_radio": {
+        "name": "Play random radio"
+      }
+    },
+    "number": {
+      "default_volume": {
+        "name": "Default volume"
+      }
+    },
+    "sensor": {
+      "last_message": {
+        "name": "Last message"
+      }
+    }
+  },
+  "services": {
+    "play_random_radio": {
+      "name": "Play random radio",
+      "description": "Play a random configured radio channel without repeating the previous channel twice in a row.",
+      "fields": {
+        "sonos_entity_id": {
+          "name": "Speaker entity ID",
+          "description": "Target speaker entity ID or list of speaker entity IDs."
+        },
+        "volume_level": {
+          "name": "Volume level",
+          "description": "Desired volume level between 0.0 and 1.0."
+        },
+        "ignore_mute_switch": {
+          "name": "Ignore mute switch",
+          "description": "Play even when mute mode or external mute switch is active."
+        },
+        "channel_name": {
+          "name": "Channel name",
+          "description": "Optional specific radio channel name to play."
+        }
+      }
+    },
+    "play_music_file": {
+      "name": "Play music file",
+      "description": "Play a specific audio file from the configured CIFS or media-source library.",
+      "fields": {
+        "sonos_entity_id": {
+          "name": "Speaker entity ID",
+          "description": "Target speaker entity ID or list of speaker entity IDs."
+        },
+        "volume_level": {
+          "name": "Volume level",
+          "description": "Desired volume level between 0.0 and 1.0."
+        },
+        "filename": {
+          "name": "Filename",
+          "description": "Audio filename relative to the music library path or a full media URI."
+        },
+        "ignore_mute_switch": {
+          "name": "Ignore mute switch",
+          "description": "Play even when mute mode or external mute switch is active."
+        }
+      }
+    },
+    "speak_message": {
+      "name": "Speak message",
+      "description": "Queue and speak a TTS message on one or multiple speakers with optional snapshot and restore.",
+      "fields": {
+        "sonos_entity_id": {
+          "name": "Speaker entity ID",
+          "description": "Target speaker entity ID or list of speaker entity IDs."
+        },
+        "volume_level": {
+          "name": "Volume level",
+          "description": "Desired volume level between 0.0 and 1.0."
+        },
+        "text_message": {
+          "name": "Text message",
+          "description": "The text message to read aloud."
+        },
+        "ignore_mute_switch": {
+          "name": "Ignore mute switch",
+          "description": "Speak even when mute mode or external mute switch is active."
+        },
+        "restore_state": {
+          "name": "Restore state",
+          "description": "Snapshot and restore previous speaker state and group after speaking."
+        },
+        "persona": {
+          "name": "AI personality",
+          "description": "Optional personality ID for voice parameters."
+        },
+        "chime": {
+          "name": "Play chime",
+          "description": "Override whether a chime plays before the spoken message."
+        },
+        "tts_entity_id": {
+          "name": "TTS entity ID",
+          "description": "Optional TTS entity override for this announcement."
+        }
+      }
+    },
+    "ai_announcement": {
+      "name": "AI announcement",
+      "description": "Announce an event using a personality voice and optional Google Gemini rewrite with live sensor context.",
+      "fields": {
+        "sonos_entity_id": {
+          "name": "Speaker entity ID",
+          "description": "Optional target speaker or list of speakers for multi-room playback."
+        },
+        "volume_level": {
+          "name": "Volume level",
+          "description": "Desired volume level between 0.0 and 1.0."
+        },
+        "event_message": {
+          "name": "Event message",
+          "description": "The home event or message to announce."
+        },
+        "override_ai": {
+          "name": "Override AI rewrite",
+          "description": "When true, speaks the original text directly using the chosen personality voice without calling Gemini."
+        },
+        "persona": {
+          "name": "AI personality",
+          "description": "Optional specific personality ID or random."
+        },
+        "restore_state": {
+          "name": "Restore state",
+          "description": "Restore previous playback state and volume after the announcement."
+        },
+        "ignore_mute_switch": {
+          "name": "Ignore mute switch",
+          "description": "Announce even when mute mode or external mute switch is active."
+        },
+        "chime": {
+          "name": "Play chime",
+          "description": "Override whether a chime plays before the announcement."
+        }
+      }
+    },
+    "speak_message_soundbar": {
+      "name": "Speak message on soundbar",
+      "description": "Queue and speak a message via the Soundbar Control and Cast pair or overridden speakers using MP3 cloud TTS.",
+      "fields": {
+        "sonos_entity_id": {
+          "name": "Speaker entity ID",
+          "description": "Optional speaker override or multi-room list instead of the configured soundbar."
+        },
+        "volume_level": {
+          "name": "Volume level",
+          "description": "Desired volume level between 0.0 and 1.0."
+        },
+        "text_message": {
+          "name": "Text message",
+          "description": "The text message to read aloud."
+        },
+        "voice": {
+          "name": "Voice",
+          "description": "Cloud TTS voice identifier."
+        },
+        "gender": {
+          "name": "Gender",
+          "description": "Voice gender parameter."
+        },
+        "pitch": {
+          "name": "Pitch",
+          "description": "Voice pitch adjustment."
+        },
+        "speed": {
+          "name": "Speed",
+          "description": "Voice speaking rate."
+        },
+        "persona_id": {
+          "name": "Personality label",
+          "description": "Personality identifier recorded in sensor attributes."
+        },
+        "persona": {
+          "name": "AI personality",
+          "description": "Optional personality ID whose voice parameters should be used."
+        },
+        "restore_state": {
+          "name": "Restore state",
+          "description": "Restore previous volume and turn off Cast session after playback."
+        },
+        "ignore_mute_switch": {
+          "name": "Ignore mute switch",
+          "description": "Speak even when mute mode or external mute switch is active."
+        },
+        "chime": {
+          "name": "Play chime",
+          "description": "Override whether a chime plays before the spoken message."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_speaker_configured": {
+      "message": "No target speaker was provided and no default speaker is configured."
+    },
+    "no_radio_channels": {
+      "message": "No radio channels are configured."
+    },
+    "channel_not_found": {
+      "message": "Radio channel {channel} was not found."
+    },
+    "invalid_filename": {
+      "message": "A valid music filename must be provided."
+    },
+    "invalid_message": {
+      "message": "A non-empty message must be provided."
+    },
+    "persona_not_found": {
+      "message": "AI personality {persona} was not found."
+    }
+  }
+}
